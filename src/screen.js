@@ -45,6 +45,7 @@ function printHelp() {
   console.log(chalk.white('  /clear   ') + chalk.gray('— Clear the screen'));
   console.log(chalk.white('  /version ') + chalk.gray('— Show current version'));
   console.log(chalk.white('  /about   ') + chalk.gray('— What is OMNI?'));
+  console.log(chalk.white('  /gamba   ') + chalk.gray('— Slot machine (start with 1000 credits)'));
   console.log(chalk.white('  /exit    ') + chalk.gray('— Quit the CLI'));
   console.log('');
 }

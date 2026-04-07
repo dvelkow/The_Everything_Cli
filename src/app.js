@@ -8,12 +8,13 @@ const {
   printUnknown,
   printGoodbye,
 } = require('./screen');
+const { startGamba } = require('./gamba');
 
 const PROMPT = chalk.rgb(138, 43, 226)('  omni > ');
 
-const COMMANDS = ['/help', '/clear', '/version', '/about', '/exit', '/quit'];
+const COMMANDS = ['/help', '/clear', '/version', '/about', '/gamba', '/exit', '/quit'];
 
-function handleCommand(input) {
+async function handleCommand(input, rl) {
   const cmd = input.trim().toLowerCase();
 
   if (!cmd) return true;
@@ -30,6 +31,9 @@ function handleCommand(input) {
       return true;
     case '/about':
       printAbout();
+      return true;
+    case '/gamba':
+      await startGamba(rl);
       return true;
     case '/exit':
     case '/quit':
@@ -110,8 +114,8 @@ function startApp() {
 
   rl.prompt();
 
-  rl.on('line', (line) => {
-    const keepRunning = handleCommand(line);
+  rl.on('line', async (line) => {
+    const keepRunning = await handleCommand(line, rl);
     if (keepRunning) {
       rl.prompt();
     } else {

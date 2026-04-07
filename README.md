@@ -39,13 +39,38 @@ That's it. Type `omni` from anywhere and you're in.
 
 ## Built-in Commands
 
-| Command    | What it does              |
-|------------|---------------------------|
-| `/help`    | Show available commands   |
-| `/about`   | Learn what OMNI is        |
-| `/version` | Print current version     |
-| `/clear`   | Clear the screen          |
-| `/exit`    | Quit                      |
+| Command    | What it does                          |
+|------------|---------------------------------------|
+| `/help`    | Show available commands                |
+| `/about`   | Learn what OMNI is                    |
+| `/version` | Print current version                 |
+| `/clear`   | Clear the screen                      |
+| `/gamba`   | Slot machine — 3x5 grid, 6 symbols, sound effects |
+| `/exit`    | Quit                                  |
+
+## /gamba — Slot Machine
+
+A full slot machine mini-game built into the CLI. Type `/gamba` and start spinning.
+
+- **3 rows x 5 reels** with animated spins and randomized reel-lock order
+- **6 symbols**: 💎 🍒 🍇 🍊 🍋 🍉 — each with different rarity and payouts
+- **Middle row is the pay line** — match symbols from left or scatter (3+ anywhere)
+- **Win animation** that counts up your credits with an ease-out curve
+- **Sound effects** on macOS (spin, reel lock, win, big win, bust)
+- **100% RTP / 0% house edge** — payouts mathematically balanced via full enumeration of all 7,776 outcomes
+- Start with 1000 credits, enter your bet, type `x` to exit back to OMNI
+
+```
+    +================================================+
+    |          *  O M N I    S L O T S  *          |
+    +================================================+
+
+    ------------------------------------------------
+    [ 🍇  ] [ 🍋  ] [ 🍊  ] [ 🍊  ] [ 🍋  ]
+    [ 🍇  ] [ 🍋  ] [ 🍉  ] [ 🍉  ] [ 🍇  ]  <
+    [ 🍒  ] [ 🍋  ] [ 🍒  ] [ 🍇  ] [ 🍊  ]
+    ------------------------------------------------
+```
 
 ## What's Coming
 

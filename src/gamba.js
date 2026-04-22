@@ -2,7 +2,7 @@
 
 const chalk = require('chalk');
 const { execFile } = require('child_process');
-const { printWelcome } = require('./screen');
+const { printDashboard } = require('./screen');
 
 // ─── Sound effects (macOS system sounds, silent on other OS) ─
 
@@ -344,7 +344,7 @@ async function startGamba(rl) {
 
   // Restore readline's keypress handler before returning
   rl._ttyWrite = _origTtyWrite;
-  printWelcome();
+  printDashboard();
   teardown();
 }
 

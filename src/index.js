@@ -2,4 +2,7 @@
 
 const { startApp } = require('./app');
 
-startApp();
+startApp().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

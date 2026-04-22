@@ -1,18 +1,34 @@
 const readline = require('readline');
 const chalk = require('chalk');
 const {
-  printWelcome,
+  getCommands,
   printHelp,
   printAbout,
+  printDashboard,
   printVersion,
   printUnknown,
   printGoodbye,
+  printSplashFrame,
 } = require('./screen');
 const { startGamba } = require('./gamba');
 
 const PROMPT = chalk.rgb(138, 43, 226)('  omni > ');
+const COMMANDS = getCommands();
+const BOOT_DURATION_MS = 3000;
+const BOOT_STEPS = 24;
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-const COMMANDS = ['/help', '/clear', '/version', '/about', '/gamba', '/exit', '/quit'];
+async function playBootSequence() {
+  for (let step = 0; step <= BOOT_STEPS; step += 1) {
+    printSplashFrame(step / BOOT_STEPS);
+
+    if (step < BOOT_STEPS) {
+      await wait(BOOT_DURATION_MS / BOOT_STEPS);
+    }
+  }
+
+  printDashboard();
+}
 
 async function handleCommand(input, rl) {
   const cmd = input.trim().toLowerCase();
@@ -24,7 +40,8 @@ async function handleCommand(input, rl) {
       printHelp();
       return true;
     case '/clear':
-      printWelcome();
+    case '/dashboard':
+      printDashboard();
       return true;
     case '/version':
       printVersion();
@@ -46,8 +63,8 @@ async function handleCommand(input, rl) {
   }
 }
 
-function startApp() {
-  printWelcome();
+async function startApp() {
+  await playBootSequence();
 
   const rl = readline.createInterface({
     input: process.stdin,
